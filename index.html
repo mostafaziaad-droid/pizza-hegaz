@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Inferno - Ignite Your Taste Buds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Pizzaria Inferno</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#track">Track Order</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Customer Service</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="login-btn">Login</button>
+                <button id="signup-btn">Sign Up</button>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Ignite Your Taste Buds with Fiery Pizzas!</h1>
+            <p>Welcome to Pizzaria Inferno, where every slice is a burst of flavor. Order now and experience the heat!</p>
+            <button id="start-order-btn">Start Ordering</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://via.placeholder.com/600x400?text=Delicious+Pizza" alt="Delicious Pizza">
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
+            <button class="filter-btn" data-filter="meat">Meat Lovers</button>
+        </div>
+        <div class="menu-grid" id="menu-grid">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <section id="order" class="order">
+        <h2>Your Order</h2>
+        <div id="cart" class="cart">
+            <p>Your cart is empty. Add some pizzas from the menu!</p>
+        </div>
+        <div id="checkout-form" class="checkout-form" style="display: none;">
+            <h3>Checkout</h3>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="delivery-address">Delivery Address:</label>
+                    <input type="text" id="delivery-address" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">Payment Method:</label>
+                    <select id="payment-method" required>
+                        <option value="credit">Credit Card</option>
+                        <option value="paypal">PayPal</option>
+                    </select>
+                </div>
+                <button type="submit" id="place-order-btn">Place Order</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="track" class="track">
+        <h2>Track Your Order</h2>
+        <div id="order-status">
+            <p>Enter your order ID to track:</p>
+            <input type="text" id="order-id-input" placeholder="Order ID">
+            <button id="track-btn">Track</button>
+        </div>
+        <div id="map-container" style="display: none;">
+            <div id="map"></div>
+            <div id="order-details">
+                <h3>Order Status</h3>
+                <p id="status-text">Preparing your pizza...</p>
+                <p id="estimated-time">Estimated delivery: 30 minutes</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Founded in 2026 it good taste and good sevice </p>
+                <p>Visit us at 151 hegaz street .</p>
+            </div>
+            <div class="about-image">
+                <img src="https://via.placeholder.com/400x300?text=Kitchen" alt="Our Kitchen">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Customer Service</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <p0150059167864874
+        </p>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <p>support@pizzahegaz.com</p>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-comments"></i>
+                <p>Live Chat</p>
+            </div>
+        </div>
+        <div class="faq">
+            <h3>FAQ</h3>
+            <div class="faq-item">
+                <h4>How to customize my pizza?</h4>
+                <p>Select your pizza from the menu and choose size and toppings.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What if my order is late?</h4>
+                <p>Contact us immediately, and we'll make it right!</p>
+            </div>
+        </div>
+        <div class="feedback">
+            <h3>Feedback</h3>
+            <form id="feedback-form">
+                <div class="rating">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <textarea id="feedback-text" placeholder="Your comments..."></textarea>
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="login-form">
+                <h2>Login</h2>
+                <form id="login">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+            <div id="signup-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <form id="signup">
+                    <input type="text" id="signup-name" placeholder="Name" required>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <input type="tel" id="signup-phone" placeholder="Phone" required>
+                    <input type="text" id="signup-address" placeholder="Address" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+            <p id="auth-message"></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Pizzaria Inferno. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
